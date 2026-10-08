@@ -1,0 +1,113 @@
+root_path: ${oc.env:PROJECT_ROOT}/training_data/alex_2d_all80
+prop: formation_energy_per_atom
+num_targets: 1
+niggli: false      # MUST be false for layer groups: niggli/primitive reduction would
+primitive: false   # reorient the cell and break the aperiodic c-axis convention.
+graph_method: crystalnn
+lattice_scale_method: scale_length
+preprocess_workers: 30
+readout: mean
+max_atoms: 20
+otf_graph: false
+eval_model_name: alex2d
+tolerance: 0.1
+
+use_space_group: false
+use_layer_group: true   # 2D: spglib layer-group symmetry (sc2dscg.common.layer_symmetry)
+use_asym_unit: true
+use_pos_index: false
+number_representatives: 0
+use_random_representatives: false
+# Layer groups whose lattice does not require alpha = beta = 90 (triclinic 1-2,
+# monoclinic/rectangular 8-18): excluded from generation statistics, validation, test
+# and evaluation. The training split keeps all 80 groups (datasets.train below), as
+# for the released model. The caches keep them; CrystDataset and SampleDataset drop them.
+exclude_layer_groups: [1, 2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+train_max_epochs: 2000
+early_stopping_patience: 100000
+teacher_forcing_max_epoch: 500
+
+# In-training sample evaluation is off; checkpoints are scored after training.
+eval_every_epoch: 100000000
+eval_generate_samples: 100
+
+datamodule:
+  _target_: sc2dscg.pl_data.datamodule.CrystDataModule
+  atom_marginals_path: ${data.root_path}/train_atom_types_marginals.pt
+  ss_marginals_path: ${data.root_path}/train_site_symm_marginals_per_sg.pt
+  datasets:
+    train:
+      _target_: sc2dscg.pl_data.dataset.CrystDataset
+      name: Alex2D train
+      path: ${data.root_path}/train.csv
+      save_path: ${data.root_path}/train_ori.pt
+      prop: ${data.prop}
+      niggli: ${data.niggli}
+      primitive: ${data.primitive}
+      graph_method: ${data.graph_method}
+      tolerance: ${data.tolerance}
+      use_space_group: ${data.use_space_group}
+      use_layer_group: ${data.use_layer_group}
+      use_pos_index: ${data.use_pos_index}
+      number_representatives: ${data.number_representatives}
+      use_random_representatives: ${data.use_random_representatives}
+      use_asym_unit: ${data.use_asym_unit}
+      exclude_layer_groups: []   # train on all 80 groups
+      lattice_scale_method: ${data.lattice_scale_method}
+      preprocess_workers: ${data.preprocess_workers}
+      gt_prop_eval_path:  ${data.root_path}/train_${data.eval_model_name}_${data.prop}.pt
+      sg_info_path: ${data.root_path}/sg_info.pt
+    val:
+      - _target_: sc2dscg.pl_data.dataset.CrystDataset
+        name: Alex2D val
+        path: ${data.root_path}/val.csv
+        gt_crys_path: ${data.root_path}/val_gt_crys.pt
+        save_path: ${data.root_path}/val_ori.pt
+        prop: ${data.prop}
+        niggli: ${data.niggli}
+        primitive: ${data.primitive}
+        graph_method: ${data.graph_method}
+        tolerance: ${data.tolerance}
+        use_space_group: ${data.use_space_group}
+        use_layer_group: ${data.use_layer_group}
+        use_pos_index: ${data.use_pos_index}
+        number_representatives: ${data.number_representatives}
+        use_random_representatives: ${data.use_random_representatives}
+        use_asym_unit: ${data.use_asym_unit}
+        exclude_layer_groups: ${data.exclude_layer_groups}
+        lattice_scale_method: ${data.lattice_scale_method}
+        preprocess_workers: ${data.preprocess_workers}
+        gt_prop_eval_path:  ${data.root_path}/val_${data.eval_model_name}_${data.prop}.pt
+
+    test:
+      - _target_: sc2dscg.pl_data.dataset.CrystDataset
+        name: Alex2D test
+        path: ${data.root_path}/test.csv
+        gt_crys_path: ${data.root_path}/test_gt_crys.pt
+        save_path: ${data.root_path}/test_ori.pt
+        prop: ${data.prop}
+        niggli: ${data.niggli}
+        primitive: ${data.primitive}
+        graph_method: ${data.graph_method}
+        tolerance: ${data.tolerance}
+        use_space_group: ${data.use_space_group}
+        use_layer_group: ${data.use_layer_group}
+        use_pos_index: ${data.use_pos_index}
+        number_representatives: ${data.number_representatives}
+        use_random_representatives: ${data.use_random_representatives}
+        use_asym_unit: ${data.use_asym_unit}
+        exclude_layer_groups: ${data.exclude_layer_groups}
+        lattice_scale_method: ${data.lattice_scale_method}
+        preprocess_workers: ${data.preprocess_workers}
+        gt_prop_eval_path:  ${data.root_path}/test_${data.eval_model_name}_${data.prop}.pt
+
+  num_workers:
+    train: 0
+    val: 0
+    test: 0
+
+  batch_size:
+    train: 256
+    val: 256
+    test: 256

@@ -1,0 +1,23 @@
+name: sc2dscg-dft
+# The DFT stack ($ENV_DFT in site.env): submit and collect the VASP screening
+# relaxations (scripts/dft/workflow_DFT.py, extract_dft_results.py) and run the
+# band-structure calculations and plots (scripts/dft/bands/). No torch.
+# VASP itself, its POTCAR library (PMG_VASP_PSP_DIR) and a jobflow-remote
+# project config are site-specific and not installed by this file.
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - atomate2==0.0.22
+      - custodian==2025.12.14
+      - jobflow==0.2.1
+      - jobflow-remote==0.1.8
+      - emmet-core==0.85.1
+      - pymatgen==2025.6.14
+      - spglib==2.6.0
+      - numpy==2.2.6
+      - scipy==1.15.3
+      - matplotlib==3.10.8

@@ -1,0 +1,23 @@
+optimizer:
+  #  Adam-oriented deep learning
+  _target_: torch.optim.Adam
+  #  These are all default parameters for the Adam optimizer
+  lr: 0.001
+  betas: [ 0.9, 0.999 ]
+  eps: 1e-08
+  weight_decay: 0
+
+# Linear warmup + cosine annealing with warm restarts
+# (sc2dscg/common/warmup_cosine.py). Step-scheduled, no monitored metric.
+# One schedule for the whole optimizer: with use_ks=True the lattice (k) is a
+# decoder output head in the decoder's parameter group.
+# warmup_t + t_initial * cycle_limit = 100 + 475 * 4 = 2000 = train_max_epochs.
+use_lr_scheduler: True
+lr_scheduler:
+  _target_: sc2dscg.common.warmup_cosine.build_warmup_restart_cosine_scheduler
+  t_initial: 475
+  warmup_t: 100
+  warmup_prefix: True
+  lr_min: 1e-5
+  cycle_decay: 0.8
+  cycle_limit: 4

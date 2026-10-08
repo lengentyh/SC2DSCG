@@ -1,0 +1,5 @@
+{
+  "sigma_z_data": 0.04509648418836832,
+  "n_atoms": 278540,
+  "source": "train_ori.pt graph_arrays frac_coords[:,2], aggregate std over all atoms"
+}

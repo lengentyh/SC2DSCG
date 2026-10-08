@@ -1,0 +1,61 @@
+_target_: sc2dscg.pl_modules.discrete_diffusion_w_site_symm.CSPDiffusion
+time_dim: 10
+latent_dim: 512
+cost_coord: 1.
+# cost_lattice=5 is SymmCD's own value, tuned for an MSE-scale lattice loss;
+# this model's lattice loss is exactly that (plain masked-k MSE, see
+# K_REPRESENTATION_JOINT_DIFFUSION.md sec 2), so it needs no retuning.
+cost_lattice: 5
+cost_type: 0.1
+cost_symm: 10
+max_neighbors: 20
+radius: 7.
+timesteps: 1000
+ip: false
+use_ks: true            # k-representation + joint diffusion
+use_lattice_params: false
+use_gt_frac_coords: true
+use_site_symm: true
+prior: marginal
+
+# Has no effect. It sets the learning rate of the leftover lattice-sampler
+# module, which CSPDiffusion.__init__ still constructs but which never receives
+# a gradient (K_REPRESENTATION_JOINT_DIFFUSION.md sec 6). Kept so the
+# checkpoint's stored configuration loads unchanged.
+lattice_lr: 1.0e-4
+
+# Aperiodic-z coordinate diffusion (SLayerGen Sec 7.5/4.2/page 6).
+aperiodic_sigma_end: 45.0
+w_periodic: 2.0
+w_aperiodic: 1.0
+# c is masked out of generation and fixed to 25A + max empirical layer thickness
+# (training_data_prep/compute_max_thickness.py: max_thickness=8.5728A over all
+# 43023 filtered Alex2D structures -> training_data/c_fixed.json). Every training
+# structure was standardized to this SAME c (training_data_prep/prepare_alex2d.py).
+# This is also the value enforced by mask_ks_aperiodic's k4/k5 linear constraint.
+c_fixed: 33.5728  # training_data/c_fixed.json (33.572752...) is the source; this is its rounding
+
+# Settings of the leftover lattice-sampler module (see lattice_lr above). It is
+# not used for generation, but CSPDiffusion.__init__ still builds it and reads
+# self.aperiodic from it, so this block must stay (use_layer_group must stay true).
+lattice_sampler:
+  use_layer_group: true
+  input_dimension: 128
+  hidden_dimension: 256
+  lattice_param_dim: 32
+  n_emb_layers: 2
+  n_bins: 100
+  n_telescopes: 2
+  min_lattice_length: 1.0
+  max_lattice_length: 65.0
+  min_lattice_angle: 30.0
+  max_lattice_angle: 150.0
+  lattice_length_embedder_fourier_scale: 5.0
+  lattice_angle_embedder_fourier_scale: 1.0
+  lattice_length_bin_embedder_fourier_scale: 2.0
+  lattice_angle_bin_embedder_fourier_scale: 1.0
+
+defaults:
+  - decoder: cspnet
+  - beta_scheduler: cosine
+  - sigma_scheduler: wrapped

@@ -1,0 +1,16 @@
+name: sc2dscg-mlip
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch==2.6.0
+      - ase==3.29.0
+      - pymatgen==2026.5.4
+      - phonopy==4.4.0
+      - orb-models==0.5.5
+      - mp-api==0.46.5            # Materials Project hull (eval/build_mp_hull.py, eval/dft_hull_energy.py)

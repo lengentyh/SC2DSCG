@@ -1,0 +1,29 @@
+_target_: sc2dscg.pl_modules.cspnet.CSPNet
+network:  gnn # transformer
+# hidden_dim/num_layers halved (1024/8 -> 512/4): this model's Alex2D
+# 2D-layer-group data (80 layer
+# groups, aperiodic z with a single fixed/masked c, nsites<=20 per crystal)
+# is a lower-dimensional/lower-diversity manifold than the MP-20 3D dataset
+# the SymmCD dims (1024/8) were sized for.
+# This ONE network denoises every channel, the lattice k included (use_ks;
+# K_REPRESENTATION_JOINT_DIFFUSION.md). 512/4 has ~9.4M parameters.
+hidden_dim: 512
+latent_dim: ${model.latent_dim}
+time_dim: ${model.time_dim}
+max_atoms: 94
+num_layers: 4
+act_fn: silu
+dis_emb: sin
+num_freqs: 128
+edge_style: fc
+max_neighbors: ${model.max_neighbors}
+cutoff: ${model.radius}
+ln: true
+ip: ${model.ip}
+use_ks: ${model.use_ks}
+use_lattice_params: ${model.use_lattice_params}
+use_gt_frac_coords: ${model.use_gt_frac_coords}
+use_site_symm: ${model.use_site_symm}
+site_symm_matrix_embed: true
+heads: 8
+aperiodic: ${data.use_layer_group}
