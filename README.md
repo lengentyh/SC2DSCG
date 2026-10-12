@@ -750,21 +750,7 @@ z = 0.5; only the material ID, CIF and formation energy were kept; and the resul
 was split 70/15/15 into train/val/test and converted to the CSV/`.pt` formats
 this repository reads. See `training_data_prep/README.md` for the exact pipeline.
 
-Please cite the references Alexandria lists for this dataset:
-
-> T. Cavignac *et al.*, *AI-Driven expansion and application of the Alexandria
-> database*, J. Phys. Mater. **9**, 025014 (2026).
-> [doi:10.1088/2515-7639/ae6620](https://doi.org/10.1088/2515-7639/ae6620)
->
-> H.-C. Wang, J. Schmidt, M. A. L. Marques, L. Wirtz, A. H. Romero,
-> *Symmetry-based computational search for novel binary and ternary 2D materials*,
-> 2D Mater. **10**, 035007 (2023).
-> [doi:10.1088/2053-1583/accc43](https://doi.org/10.1088/2053-1583/accc43)
->
-> J. Schmidt, L. Pettersson, C. Verdozzi, S. Botti, M. A. L. Marques,
-> *Crystal graph attention networks for the prediction of stable materials*,
-> Sci. Adv. **7**, eabi7948 (2021).
-> [doi:10.1126/sciadv.abi7948](https://doi.org/10.1126/sciadv.abi7948)
+The papers describing the Alexandria dataset are listed under "References".
 
 `training_data/lg_wyckoff_tables.pt` is derived from *International Tables for
 Crystallography, Volume E*, which is copyrighted; it contains layer-group
@@ -910,4 +896,12 @@ licence text each requires, is listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_
 - Wightman, R. (2019). *PyTorch Image Models (timm)*.
   <https://github.com/huggingface/pytorch-image-models>. (cosine learning-rate
   schedule with warm restarts)
-- Alexandria: see "Data licence and attribution" above.
+- Cavignac, T. *et al.* (2026). *AI-Driven expansion and application of the
+  Alexandria database*. J. Phys. Mater. 9, 025014. doi:10.1088/2515-7639/ae6620.
+  (Alexandria; training data, see "Data licence and attribution")
+- Wang, H.-C., Schmidt, J., Marques, M. A. L., Wirtz, L., and Romero, A. H. (2023).
+  *Symmetry-based computational search for novel binary and ternary 2D materials*.
+  2D Mater. 10, 035007. doi:10.1088/2053-1583/accc43. (Alexandria 2D dataset)
+- Schmidt, J., Pettersson, L., Verdozzi, C., Botti, S., and Marques, M. A. L. (2021).
+  *Crystal graph attention networks for the prediction of stable materials*.
+  Sci. Adv. 7, eabi7948. doi:10.1126/sciadv.abi7948. (Alexandria)
