@@ -1,7 +1,8 @@
-# SC2DSCG — Symmetry-Constrained 2D Structural-Constraint Generation
+# 2D-S²CG: Structure- and Symmetry-Constrained Crystal Generation
 
-This repository accompanies the paper *<PAPER_TITLE>* (`<PAPER_LINK>`). If you
-use this code, the model or the data, please cite the paper.
+This repository contains the implementation of 2D-S²CG, originally developed under the name SC2DSCG, and accompanies the paper "2D-S²CG: Structure- and Symmetry-Constrained Crystal Generation for Quantum Materials Design" (<PAPER_LINK>).
+
+If you use the code, model, or data, please cite the paper.
 
 Layer-group-equivariant diffusion for 2D (diperiodic) crystals, with
 SCIGEN-style **motif inpainting** and a full screening/stability suite.
