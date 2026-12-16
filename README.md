@@ -16,7 +16,7 @@ repository does **not** carry is the bulk data: the model weights, the
 Alexandria-2D split and the layer-group Wyckoff table are withheld for size or copyright, so a fresh clone
 needs the one-time setup in [Files you must supply](#files-you-must-supply)
 before anything will import. The weights, the training data and the generated
-structures are archived on Figshare: `<FIGSHARE_LINK>` (see
+structures are archived on [Figshare](https://doi.org/10.6084/m9.figshare.35344378) (see
 [Data availability](#data-availability-figshare)). Three things also reach the network: the Materials
 Project API for reference hull energies (needs `MP_API_KEY`), a one-off
 download of the Orb-v3 weights on first use, and W&B, when a training run logs
@@ -94,8 +94,8 @@ torch 2.6.0, ase 3.29.0, pymatgen 2026.5.4, phonopy 4.4.0, orb-models 0.5.5
 
 ### Files you must supply
 
-The large files are not tracked (see `.gitignore`). Four come from the Figshare
-record (`<FIGSHARE_LINK>`, see [Data availability](#data-availability-figshare)):
+The large files are not tracked (see `.gitignore`). Four come from the [Figshare
+record](https://doi.org/10.6084/m9.figshare.35344378) (see [Data availability](#data-availability-figshare)):
 the model weights and the three split CSVs. Everything else in this table is
 built from them with one command each:
 
@@ -173,8 +173,7 @@ for the schema.
   Get a free key at <https://materialsproject.org/api> and put it in `site.env`
   as `MP_API_KEY` (see below). No key is stored in this repository.
 
-- **The trained checkpoint**: download it from the Figshare record
-  (`<FIGSHARE_LINK>`), or retrain with the recipe in [Training](#training). It is
+- **The trained checkpoint**: download it from the [Figshare record](https://doi.org/10.6084/m9.figshare.35344378), or retrain with the recipe in [Training](#training). It is
   model output, not third-party data.
 
 ### One file to configure: `site.env`
@@ -676,7 +675,7 @@ Further cautions when comparing against SLayerGen's published tables:
 
 ## Data availability (Figshare)
 
-The large files are archived on Figshare: **`<FIGSHARE_LINK>`**
+The large files are archived on [Figshare](https://doi.org/10.6084/m9.figshare.35344378)
 
 | content | files | where to put them |
 |---|---|---|
