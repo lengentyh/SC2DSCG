@@ -1,6 +1,6 @@
 # 2D-S²CG: Structure- and Symmetry-Constrained Crystal Generation
 
-This repository contains the implementation of 2D-S²CG, originally developed under the name SC2DSCG, and accompanies the paper "2D-S²CG: Structure- and Symmetry-Constrained Crystal Generation for Quantum Materials Design" (<PAPER_LINK>).
+This repository contains the implementation of 2D-S²CG, originally developed under the name SC2DSCG, and accompanies the paper "2D-S²CG: Structure- and Symmetry-Constrained Crystal Generation for Quantum Materials Design" ([arXiv:2612.26931](https://arxiv.org/abs/2612.26931)).
 
 If you use the code, model, or data, please cite the paper.
 
